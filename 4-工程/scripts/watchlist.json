@@ -1,5 +1,11 @@
 {
   "lookback_days": 8,
+  "other_queries": [
+    "\"humanoid robot\" control",
+    "\"人形机器人\" 运动控制",
+    "\"humanoid robot\" funding",
+    "\"legged robot\" locomotion"
+  ],
   "arxiv": {
     "max_results_per_query": 15,
     "queries": [

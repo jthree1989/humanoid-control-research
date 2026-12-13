@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""生成每周资讯摘要：arXiv 新论文 + 关注的 GitHub 仓库近期发布与提交。
+"""生成每周资讯摘要：arXiv 新论文 + 关注的 GitHub 仓库近期发布与提交 + 公司动态。
+
+公司动态：GitHub 组织近期推送的仓库（无需密钥），以及博查（Bocha）Web Search API 的网页与新闻结果
+（需要环境变量 NEWS_API_KEY，未设置时跳过新闻部分）。
 
 仅使用标准库。用法：python 4-工程/scripts/digest.py [--out 2-执行/跟踪/周报]
-可选环境变量 GITHUB_TOKEN，用于提高 GitHub API 速率限制。
+可选环境变量 GITHUB_TOKEN，用于提高 GitHub API 速率限制；NEWS_API_KEY 用于新闻搜索。
 """
 import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -20,10 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 UA = {"User-Agent": "humanoid-tracking-digest/1.0"}
+BOCHA_SEARCH_URL = "https://api.bocha.cn/v1/web-search"
 
 
-def http_get(url, headers=None, retries=3):
-    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+def http_get(url, headers=None, retries=3, data=None):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
     last = None
     for i in range(retries):
         try:
@@ -84,6 +89,60 @@ def fetch_repo(repo, since):
     return out
 
 
+def fetch_org_repos(org, since):
+    """GitHub 组织中在统计区间内有推送的公开仓库。"""
+    iso = since.strftime("%Y-%m-%dT%H:%M:%SZ")
+    repos = gh(f"/orgs/{org}/repos?type=public&sort=pushed&per_page=10")
+    return [
+        (r["full_name"], r["html_url"], (r.get("description") or "").strip())
+        for r in repos if (r.get("pushed_at") or "") >= iso
+    ]
+
+
+def clean_text(s):
+    """去掉搜索结果文本中的 HTML 高亮标签。"""
+    return " ".join(re.sub(r"<[^>]+>", "", s or "").split())
+
+
+def fetch_news(query, key, since):
+    body = json.dumps({"query": query, "freshness": "oneWeek", "summary": True, "count": 10})
+    data = json.loads(http_get(BOCHA_SEARCH_URL, {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+    }, data=body.encode("utf-8")))
+    if data.get("code", 200) != 200:
+        raise RuntimeError(data.get("msg") or f"code {data.get('code')}")
+    items = []
+    for r in (data.get("data") or {}).get("webPages", {}).get("value", []):
+        date = "未知"
+        try:
+            ts = dt.datetime.fromisoformat((r.get("datePublished") or "").replace("Z", "+00:00"))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=dt.timezone.utc)
+            if ts < since:
+                continue
+            date = ts.date().isoformat()
+        except ValueError:
+            pass
+        items.append({
+            "title": clean_text(r.get("name")),
+            "url": r["url"],
+            "date": date,
+            "source": r.get("siteName") or "",
+            "summary": clean_text(r.get("summary") or r.get("snippet"))[:200],
+        })
+    return items
+
+
+def company_queries(c, cfg):
+    if c.get("catch_all"):
+        return cfg.get("other_queries", [])
+    if "大模型" in c["category"]:
+        # 大模型公司只保留机器人相关动态
+        return [f'"{c["en"]}" humanoid robot']
+    return [f'"{c["en"]}" OR "{c["name"]}"']
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "2-执行" / "跟踪" / "周报"))
@@ -138,6 +197,42 @@ def main():
             lines.append(f"- 提交：[{t}]({u})")
         if len(r["commits"]) > 8:
             lines.append(f"- …另有 {len(r['commits']) - 8} 条提交")
+        lines.append("")
+
+    lines += ["## 三、公司动态", ""]
+    news_key = os.environ.get("NEWS_API_KEY")
+    if not news_key:
+        lines += ["未配置 NEWS_API_KEY，本节仅含 GitHub 组织仓库动态。", ""]
+    seen_news = set()
+    for c in cfg.get("companies", []):
+        org_repos, news, errors = [], [], []
+        for org in c.get("github_orgs", []):
+            try:
+                org_repos += [(org, *r) for r in fetch_org_repos(org, since)]
+            except Exception as e:
+                errors.append(f"GitHub {org}：{e}")
+        if news_key:
+            for q in company_queries(c, cfg):
+                try:
+                    got = fetch_news(q, news_key, since)
+                except Exception as e:
+                    errors.append(f"新闻检索「{q}」：{e}")
+                    got = []
+                time.sleep(1.5)  # 避免触发搜索 API 限流
+                news += [i for i in got if i["url"] not in seen_news]
+                seen_news.update(i["url"] for i in got)
+        if not org_repos and not news and not errors:
+            continue
+        lines += [f"### {c['name']}（{c['en']}，{c['category']}）", ""]
+        for org, full, url, desc in org_repos:
+            lines.append(f"- GitHub 推送：[{full}]({url})" + (f"，{desc}" if desc else ""))
+        for i in news:
+            lines += [
+                f"- [{i['title']}]({i['url']})（{i['date']}，{i['source']}）",
+                f"  - {i['summary']}",
+            ]
+        for e in errors:
+            lines.append(f"- 读取失败：{e}")
         lines.append("")
 
     out_dir = Path(args.out)
