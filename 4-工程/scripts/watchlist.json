@@ -33,15 +33,16 @@
     {"name": "波士顿动力", "en": "Boston Dynamics", "category": "人形本体", "source": "user", "github_orgs": ["boston-dynamics"]},
     {"name": "小米", "en": "Xiaomi", "category": "人形本体", "source": "user", "github_orgs": []},
     {"name": "优必选", "en": "UBTech", "category": "人形本体", "source": "user", "github_orgs": []},
-    {"name": "傅利叶智能", "en": "Fourier", "category": "人形本体", "source": "candidate", "github_orgs": []},
-    {"name": "银河通用", "en": "Galbot", "category": "人形本体", "source": "candidate", "github_orgs": []},
-    {"name": "逐际动力", "en": "LimX Dynamics", "category": "人形本体", "source": "candidate", "github_orgs": []},
-    {"name": "OpenAI", "en": "OpenAI", "category": "大模型（仅机器人相关动态）", "source": "candidate", "github_orgs": []},
-    {"name": "Anthropic", "en": "Anthropic", "category": "大模型（仅机器人相关动态）", "source": "candidate", "github_orgs": []},
-    {"name": "Google DeepMind", "en": "Google DeepMind", "category": "大模型与仿真工具（MuJoCo）", "source": "candidate", "github_orgs": ["google-deepmind"]},
-    {"name": "NVIDIA", "en": "NVIDIA", "category": "仿真工具（Isaac Lab）", "source": "candidate", "github_orgs": ["isaac-sim", "NVlabs"]},
-    {"name": "绿的谐波", "en": "Leaderdrive", "category": "零部件（谐波减速器）", "source": "candidate", "github_orgs": []},
-    {"name": "双环传动", "en": "Shuanghuan", "category": "零部件（减速器）", "source": "candidate", "github_orgs": []},
-    {"name": "汇川技术", "en": "Inovance", "category": "零部件（伺服与驱动）", "source": "candidate", "github_orgs": []}
+    {"name": "傅利叶智能", "en": "Fourier", "category": "人形本体", "source": "user", "github_orgs": []},
+    {"name": "银河通用", "en": "Galbot", "category": "人形本体", "source": "user", "github_orgs": []},
+    {"name": "逐际动力", "en": "LimX Dynamics", "category": "人形本体", "source": "user", "github_orgs": []},
+    {"name": "OpenAI", "en": "OpenAI", "category": "大模型（仅机器人相关动态）", "source": "user", "github_orgs": []},
+    {"name": "Anthropic", "en": "Anthropic", "category": "大模型（仅机器人相关动态）", "source": "user", "github_orgs": []},
+    {"name": "Google DeepMind", "en": "Google DeepMind", "category": "大模型与仿真工具（MuJoCo）", "source": "user", "github_orgs": ["google-deepmind"]},
+    {"name": "NVIDIA", "en": "NVIDIA", "category": "仿真工具（Isaac Lab）", "source": "user", "github_orgs": ["isaac-sim", "NVlabs"]},
+    {"name": "绿的谐波", "en": "Leaderdrive", "category": "零部件（谐波减速器）", "source": "user", "github_orgs": []},
+    {"name": "双环传动", "en": "Shuanghuan", "category": "零部件（减速器）", "source": "user", "github_orgs": []},
+    {"name": "汇川技术", "en": "Inovance", "category": "零部件（伺服与驱动）", "source": "user", "github_orgs": []},
+    {"name": "其他", "en": "Other", "category": "其他（不在列表中但重要的更新）", "source": "user", "catch_all": true, "github_orgs": []}
   ]
 }
