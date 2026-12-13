@@ -1,0 +1,27 @@
+{
+  "lookback_days": 8,
+  "arxiv": {
+    "max_results_per_query": 15,
+    "queries": [
+      {"name": "人形全身控制与运动", "q": "all:humanoid AND (all:\"whole-body control\" OR all:locomotion)"},
+      {"name": "人形强化学习与 sim2real", "q": "all:humanoid AND (all:\"reinforcement learning\" OR all:\"sim-to-real\" OR all:sim2real)"},
+      {"name": "运动跟踪与模仿", "q": "all:humanoid AND (all:\"motion tracking\" OR all:\"motion imitation\" OR all:retargeting)"},
+      {"name": "遥操作与 loco-manipulation", "q": "all:humanoid AND (all:teleoperation OR all:loco-manipulation)"},
+      {"name": "感知式 locomotion 与楼梯", "q": "all:humanoid AND (all:perceptive OR all:stairs OR all:terrain)"},
+      {"name": "系统辨识与执行器建模", "q": "(all:humanoid OR all:legged) AND (all:\"system identification\" OR all:\"actuator model\" OR all:real2sim)"}
+    ]
+  },
+  "github_repos": [
+    "unitreerobotics/unitree_rl_gym",
+    "unitreerobotics/unitree_rl_lab",
+    "unitreerobotics/unitree_sdk2",
+    "HybridRobotics/whole_body_tracking",
+    "YanjieZe/GMR",
+    "Open-X-Humanoid/TienKung-Lab",
+    "leggedrobotics/rsl_rl",
+    "isaac-sim/IsaacLab",
+    "google-deepmind/mujoco",
+    "google-deepmind/mujoco_playground",
+    "NVlabs/GR00T-WholeBodyControl"
+  ]
+}
