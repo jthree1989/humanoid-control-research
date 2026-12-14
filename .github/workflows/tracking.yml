@@ -54,10 +54,10 @@ jobs:
         env:
           NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
         run: |
-          python 4-工程/scripts/digest.py
+          python 工程体系/scripts/digest.py
           git config user.name "tracking-bot"
           git config user.email "tracking-bot@users.noreply.github.com"
-          git add 2-执行/跟踪/周报
+          git add 洞察/周报
           git diff --cached --quiet || git commit -m "chore: 周资讯摘要 $(date -u +%G-W%V)"
           git push
 
@@ -72,7 +72,7 @@ jobs:
           esac
           body="$(cat "$tpl")"
           if [ "$kind" = weekly ]; then
-            body="${body//__DIGEST__/2-执行/跟踪/周报/$(date -u +%G-W%V)-摘要.md}"
+            body="${body//__DIGEST__/洞察/周报/$(date -u +%G-W%V)-摘要.md}"
           fi
           gh label create tracking --color 0e8a16 --description "技术跟踪" 2>/dev/null || true
           url="$(gh issue create --title "$title" --body "$body" --label tracking --assignee "$ASSIGNEE")"
