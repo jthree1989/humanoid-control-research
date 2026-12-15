@@ -4,12 +4,12 @@
 
 ## 本周要做的事（2026-W51）
 
-本周目标：完成算法知识地图，写完一篇精读笔记。详细安排见[本周周记](./周记/2026-W51.md)。
+本周目标：完成算法知识地图，精读两篇论文并写笔记。详细安排见[本周周记](./周记/2026-W51.md)。
 
-1. ~~周四：选定精读对象，核对证据状态~~ 已完成：Real-time Whole-body MPC（arXiv 2505.19540）
+1. ~~周四：选定精读对象，核对证据状态~~ 已完成：精读 Real-time Whole-body MPC（arXiv 2505.19540），另加入 Real-World Humanoid Locomotion with RL（arXiv 2303.03381）
 2. 周五：检查知识地图草稿，列出仍需核对的条目
-3. 周六：知识地图定稿，开始精读
-4. 周日：完成精读笔记，写本周复盘
+3. 周六：知识地图定稿；精读 Real-World Humanoid Locomotion with RL
+4. 周日：精读 Real-time Whole-body MPC；写本周复盘
 
 ## 我在三年路线中的位置
 
